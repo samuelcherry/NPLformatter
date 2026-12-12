@@ -70,7 +70,53 @@
   color: #334155;
 }
 
-.formContainer button {
+button {
+  padding: 12px 18px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+button:hover {
+  background-color: #1d4ed8;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.3);
+  outline-offset: 2px;
+}
+
+.buttonSecondary {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.buttonSecondary:hover {
+  background-color: #e2e8f0 !important;
+}
+
+.remove {
+  background-color: red;
+  width: 50px;
+}
+
+.title {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
   padding: 12px 18px;
   background-color: #2563eb;
   color: white;
@@ -84,25 +130,28 @@
     transform 0.1s;
 }
 
-.formContainer button:hover {
+button:hover {
   background-color: #1d4ed8;
 }
 
-.formContainer button:active {
+button:active {
   transform: scale(0.98);
 }
 
-.formContainer button:focus-visible {
+button:focus-visible {
   outline: 3px solid rgba(59, 130, 246, 0.3);
   outline-offset: 2px;
 }
 
-.buttonSecondary {
-  background-color: #f1f5f9 !important;
-  color: #334155 !important;
-  border: 1px solid #cbd5e1 !important;
+/* Remove button */
+.remove {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  width: 40px;
+  padding: 8px;
+  border: 1px solid #fecaca;
 }
 
-.buttonSecondary:hover {
-  background-color: #e2e8f0 !important;
+.remove:hover {
+  background-color: #fecaca;
 }

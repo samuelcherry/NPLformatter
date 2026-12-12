@@ -1,94 +1,109 @@
-import { useState } from "react";
-
-function Entry({ onAddVendor }) {
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    company: "",
-    phone: "",
-    dob: "",
-  });
-
+function Entry({ vendor, onUpdate, onRemove }) {
   function handleChange(e) {
     const { name, value } = e.target;
 
-    setFormData((prev) => ({
-      ...prev,
+    onUpdate(vendor.id, {
       [name]: value,
-    }));
-  }
-
-  function handleSubmit(e) {
-    e.preventDefault();
-
-    onAddVendor({
-      ...formData,
-      id: crypto.randomUUID(),
-    });
-
-    setFormData({
-      firstName: "",
-      lastName: "",
-      company: "",
-      phone: "",
-      dob: "",
     });
   }
 
   return (
-    <form className="formContainer" onSubmit={handleSubmit}>
-      <h2>Vendor Information</h2>
+    <form className="formContainer">
+      <div className="title">
+        <h2>Vendor Information</h2>
+        <button
+          type="button"
+          className="remove"
+          onClick={() => onRemove(vendor.id)}
+        >
+          X
+        </button>
+      </div>
+
       <div className="formRow">
-        <label htmlFor="firstName">First Name</label>
+        <label>First Name</label>
         <input
-          type="text"
           name="firstName"
-          value={formData.firstName}
+          value={vendor.firstName}
           onChange={handleChange}
         />
       </div>
 
       <div className="formRow">
-        <label htmlFor="lastName">Last Name</label>
+        <label>Last Name</label>
         <input
-          type="text"
           name="lastName"
-          value={formData.lastName}
+          value={vendor.lastName}
           onChange={handleChange}
         />
       </div>
 
       <div className="formRow">
-        <label htmlFor="company">Company</label>
+        <label>Company Name</label>
         <input
-          type="text"
-          name="company"
-          value={formData.company}
+          name="companyName"
+          value={vendor.companyName}
           onChange={handleChange}
         />
       </div>
 
       <div className="formRow">
-        <label htmlFor="phone">Phone</label>
+        <label>Email</label>
         <input
-          type="tel"
-          name="phone"
-          value={formData.phone}
+          type="email"
+          name="email"
+          value={vendor.email}
           onChange={handleChange}
         />
       </div>
 
       <div className="formRow">
-        <label htmlFor="dob">Date of Birth</label>
+        <label>Date of Birth</label>
         <input
           type="date"
           name="dob"
-          value={formData.dob}
+          value={vendor.dob}
           onChange={handleChange}
         />
       </div>
 
-      <button type="submit">Add Vendor</button>
+      <div className="formRow">
+        <label>Government ID Number</label>
+        <input
+          type="text"
+          name="governmentId"
+          value={vendor.governmentId}
+          onChange={handleChange}
+        />
+      </div>
+
+      <div className="formRow">
+        <label>Country Where It Was Issued</label>
+        <input
+          name="issuingCountry"
+          value={vendor.issuingCountry}
+          onChange={handleChange}
+        />
+      </div>
+
+      <div className="formRow">
+        <label>State Where It Was Issued</label>
+        <input
+          name="issuingState"
+          value={vendor.issuingState}
+          onChange={handleChange}
+        />
+      </div>
+
+      <div className="formRow">
+        <label>Expiration Date</label>
+        <input
+          type="date"
+          name="expirationDate"
+          value={vendor.expirationDate}
+          onChange={handleChange}
+        />
+      </div>
     </form>
   );
 }
