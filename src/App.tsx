@@ -37,14 +37,14 @@ function App() {
   const output = vendors
     .map(
       (vendor) => `First Name: ${vendor.firstName}
-      Last Name: ${vendor.lastName}
-      Company Name: ${vendor.companyName}
-      Email: ${vendor.email}
-      Date of Birth: ${vendor.dob}
-      Government ID #: ${vendor.governmentId}
-      Country Issued: ${vendor.issuingCountry}
-      State Issued: ${vendor.issuingState}
-      Expiration Date: ${vendor.expirationDate}`,
+Last Name: ${vendor.lastName}
+Company Name: ${vendor.companyName}
+Email: ${vendor.email}
+Date of Birth: ${vendor.dob}
+Government ID #: ${vendor.governmentId}
+Country Issued: ${vendor.issuingCountry}
+State Issued: ${vendor.issuingState}
+Expiration Date: ${vendor.expirationDate}`,
     )
     .join("\n\n");
 
