@@ -2,6 +2,10 @@ import "./App.css";
 import Entry from "./components/Entry";
 import { useState } from "react";
 
+// SECURITY: React's default text rendering escapes user-provided
+// strings, helping prevent cross-site scripting (XSS).
+// Avoid using dangerouslySetInnerHTML with vendor-supplied data.
+
 function App() {
   const [vendors, setVendors] = useState([]);
 
@@ -22,10 +26,34 @@ function App() {
     setVendors((prev) => [...prev, newVendor]);
   }
 
+  const allowedFields = [
+    "firstName",
+    "lastName",
+    "companyName",
+    "email",
+    "dob",
+    "governmentId",
+    "issuingCountry",
+    "issuingState",
+    "expirationDate",
+  ];
+
+  // SECURITY: Only allow updates to explicitly approved vendor fields.
+  // This prevents unexpected properties from being added or existing
+  // properties, such as the vendor ID, from being overwritten.
+
   function updateVendor(id, updatedData) {
+    const safeUpdates = {};
+
+    for (const field of allowedFields) {
+      if (Object.hasOwn(updatedData, field)) {
+        safeUpdates[field] = updatedData[field];
+      }
+    }
+
     setVendors((prev) =>
       prev.map((vendor) =>
-        vendor.id === id ? { ...vendor, ...updatedData } : vendor,
+        vendor.id === id ? { ...vendor, ...safeUpdates } : vendor,
       ),
     );
   }
@@ -93,12 +121,16 @@ Expiration Date: ${vendor.expirationDate}`,
         {/* Output */}
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-slate-800">Formatted Output</h2>
+          {/* SECURITY: Clipboard access is limited to an explicit user action.
+            No vendor information is automatically copied or transmitted.*/}
           <button
             onClick={() => navigator.clipboard.writeText(output)}
             disabled={!output}
           >
             Copy Output
           </button>
+          {/* SECURITY: Vendor information is formatted as plain text.
+           No user-provided content is interpreted or rendered as HTML.*/}
           <textarea
             readOnly
             value={output}
